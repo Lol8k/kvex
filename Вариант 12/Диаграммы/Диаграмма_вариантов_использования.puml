@@ -1,0 +1,88 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam dpi 160
+skinparam linetype ortho
+skinparam packageStyle rectangle
+skinparam ArrowThickness 1
+skinparam UsecaseFontSize 12
+
+actor "Клиент" as _
+actor "Оператор call-центра" as _call_
+actor "Менеджер по работе с поставщиками" as _
+actor "Администратор" as _
+actor "Руководитель" as _
+
+rectangle "ИС онлайн‑магазина книг, канцтоваров и сувениров" as SYS {
+  together {
+    usecase "Оформление заказа в интернет-магазине" as UC1
+    usecase "Отслеживать статус обращения" as UC2
+    usecase "Получать документы, уведомления и результаты обслуживания" as UC3
+    usecase "Принимать и обрабатывать поступающие обращения" as UC4
+    usecase "Комплектация заказа и резервирование товара" as UC5
+    usecase "Контролировать исполнение и сроки" as UC6
+  }
+  together {
+    usecase "Проверить корректность исходных данных" as UC7
+    usecase "Проверить доступность ресурсов" as UC8
+    usecase "Сформировать документы операции" as UC9
+    usecase "Отправить уведомление пользователю" as UC10
+    usecase "Обработать исключительную ситуацию" as UC11
+    usecase "Формирование финансовой и статистической отчётности" as UC12
+  }
+  together {
+    usecase "Получать назначенные задачи" as UC13
+    usecase "Фиксировать ход выполнения операции" as UC14
+    usecase "Передавать результаты и служебные документы" as UC15
+    usecase "Управлять справочниками и каталогами" as UC16
+    usecase "Настраивать права доступа" as UC17
+    usecase "Просматривать журнал действий пользователей" as UC18
+    usecase "Просматривать сводные показатели" as UC19
+    usecase "Анализировать отчёты и KPI" as UC20
+    usecase "Принимать управленческие решения" as UC21
+  }
+}
+
+_ --> UC1
+_ --> UC2
+_ --> UC3
+_call_ --> UC4
+_call_ --> UC5
+_call_ --> UC6
+_ --> UC13
+_ --> UC14
+_ --> UC15
+_ --> UC16
+_ --> UC17
+_ --> UC18
+_ --> UC19
+_ --> UC20
+_ --> UC21
+
+UC1 ..> UC7 : <<include>>
+UC5 ..> UC8 : <<include>>
+UC12 ..> UC9 : <<include>>
+UC11 ..> UC6 : <<extend>>
+UC10 ..> UC1 : <<extend>>
+UC10 ..> UC5 : <<extend>>
+UC1 -[hidden]- UC2
+UC2 -[hidden]- UC3
+UC3 -[hidden]- UC4
+UC4 -[hidden]- UC5
+UC5 -[hidden]- UC6
+UC7 -[hidden]- UC8
+UC8 -[hidden]- UC9
+UC9 -[hidden]- UC10
+UC10 -[hidden]- UC11
+UC11 -[hidden]- UC12
+UC13 -[hidden]- UC14
+UC14 -[hidden]- UC15
+UC15 -[hidden]- UC16
+UC16 -[hidden]- UC17
+UC17 -[hidden]- UC18
+UC18 -[hidden]- UC19
+UC19 -[hidden]- UC20
+UC20 -[hidden]- UC21
+UC1 -[hidden]- UC7
+UC12 -[hidden]- UC13
+@enduml

@@ -1,0 +1,84 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam dpi 160
+skinparam linetype ortho
+skinparam packageStyle rectangle
+skinparam ArrowThickness 1
+skinparam UsecaseFontSize 12
+
+actor "Клиент" as _
+actor "Менеджер по работе с клиентами" as _
+actor "Логист" as _
+actor "Диспетчер" as _
+actor "Водитель" as _
+actor "Бухгалтер" as _
+
+rectangle "ИС компании по грузоперевозкам" as SYS {
+  together {
+    usecase "Регистрация заявки на грузоперевозку" as UC1
+    usecase "Отслеживать статус обращения" as UC2
+    usecase "Получать документы, уведомления и результаты обслуживания" as UC3
+  }
+  together {
+    usecase "Принимать и обрабатывать поступающие обращения" as UC4
+    usecase "Подбор транспорта и планирование маршрута" as UC5
+    usecase "Контролировать исполнение и сроки" as UC6
+    usecase "Проверить корректность исходных данных" as UC7
+    usecase "Проверить доступность ресурсов" as UC8
+    usecase "Сформировать документы операции" as UC9
+    usecase "Отправить уведомление пользователю" as UC10
+    usecase "Обработать исключительную ситуацию" as UC11
+  }
+  together {
+    usecase "Получать назначенные задачи" as UC12
+    usecase "Фиксировать ход выполнения операции" as UC13
+    usecase "Передавать результаты и служебные документы" as UC14
+    usecase "Проверять оплаты и финансовые основания" as UC15
+    usecase "Формирование сопроводительных документов и расчётов" as UC16
+    usecase "Формировать регламентированную и внутреннюю отчётность" as UC17
+  }
+}
+
+_ --> UC1
+_ --> UC2
+_ --> UC3
+_ --> UC4
+_ --> UC5
+_ --> UC6
+_ --> UC4
+_ --> UC5
+_ --> UC6
+_ --> UC12
+_ --> UC13
+_ --> UC14
+_ --> UC12
+_ --> UC13
+_ --> UC14
+_ --> UC15
+_ --> UC16
+_ --> UC17
+
+UC1 ..> UC7 : <<include>>
+UC5 ..> UC8 : <<include>>
+UC16 ..> UC9 : <<include>>
+UC11 ..> UC6 : <<extend>>
+UC10 ..> UC1 : <<extend>>
+UC10 ..> UC5 : <<extend>>
+UC1 -[hidden]- UC2
+UC2 -[hidden]- UC3
+UC4 -[hidden]- UC5
+UC5 -[hidden]- UC6
+UC6 -[hidden]- UC7
+UC7 -[hidden]- UC8
+UC8 -[hidden]- UC9
+UC9 -[hidden]- UC10
+UC10 -[hidden]- UC11
+UC12 -[hidden]- UC13
+UC13 -[hidden]- UC14
+UC14 -[hidden]- UC15
+UC15 -[hidden]- UC16
+UC16 -[hidden]- UC17
+UC1 -[hidden]- UC4
+UC11 -[hidden]- UC12
+@enduml
